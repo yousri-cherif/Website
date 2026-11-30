@@ -21,7 +21,7 @@ The Figma file (Website 2.0) is the visual reference.
 - After the last image, half a screen of white, then other projects as previews in a row, exactly in the middle of the screen, with "Related projects" (body text, like the Index list) centered 96px above them: 4 on large screens, 3 on medium ones (up to 1023px), 2 on phones. Fixed heights (280px, 200px on phones); on very narrow screens they shrink to stay inside the margins. Picked at random on each visit (never the current one). Clicking one opens that project. Without JavaScript, the next ones in the list show.
 - Scrolled to the very end, only those previews are visible, centered on an otherwise white screen.
 - The nav stays fixed on top.
-- Large screens (1024px and up): the project name at the bottom center, in body text. It stays at the bottom of the screen while the images scroll; once its place comes into view it scrolls up with the last image, resting 96px below it (the same gap as between "Related projects" and the previews) like a closing line, so the Related projects screen has no extra text. White with a "difference" blend, like the nav. Hidden on smaller screens.
+- The project name sits in the middle of the nav (centered on the page) while the images scroll, and, once the last image has gone 96px past it (the same gap as between "Related projects" and the previews), scrolls up with it, so the Related projects screen has an empty middle. Not a link. Hidden on phones, like Index and Info.
 - With a mouse, the pointer is the image counter, the same one as on Home (3/13): it shows the image at the middle of the screen and updates while scrolling, up or down. Over links (nav, Related projects) the normal pointer shows.
 
 **Info**
@@ -33,7 +33,7 @@ The Figma file (Website 2.0) is the visual reference.
 - There is no Close button anywhere on the site.
 
 ## Nav
-- Desktop: "Yousri Cherif" on the left, `Index   Info` (no comma, one gutter apart) on the right, Info ending at the right margin. The middle of the bar stays empty.
+- Desktop: "Yousri Cherif" on the left, `Index   Info` (no comma, one gutter apart) on the right, Info ending at the right margin. The middle of the bar, centered on the page (not between the name and the links), is for a project name: on Home the project of the current image, linking to it, with ( ) on hover, updating with each image (empty if the image is in no shown project; matched automatically, no CMS field); on project pages that project's name (see Project); empty on Index and Info. Hidden on phones.
 - Index and Info get parentheses on hover, and the current page keeps them, also in the mobile menu: (Index). In the desktop nav and on Close, they hang outside the word, so the word itself stays aligned. Never on the name. The parentheses are part of the text line, always there but invisible until shown, so nothing moves.
 - Small screens: the name on the left and the word "Menu" on the right. It opens a full-screen menu with Index and Info centered and turns into "Close".
 - Over photos the nav stays readable: it's white with a "difference" blend, so it shows black on white and inverts over images (as on anadominguez.es).

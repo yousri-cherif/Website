@@ -121,6 +121,45 @@ body {
   white-space: nowrap;
 }
 
+/* The middle of the nav: a project name on Home and on project pages,
+   empty elsewhere. It sits on the nav line, centered on the page (not
+   between the name and the links), and reads over photos like the
+   nav. Only its link, if any, takes clicks. */
+.nav-title {
+  left: 0;
+  right: 0;
+  z-index: 10;
+  padding: 0 var(--space-margin);
+  text-align: center;
+  font-size: var(--text-nav-size);
+  line-height: var(--text-nav-leading);
+  color: var(--nav-color);
+  mix-blend-mode: var(--nav-blend);
+  pointer-events: none;
+}
+
+.nav-title a {
+  pointer-events: auto;
+}
+
+/* Home: always there, the text changes with the image. */
+.nav-title--fixed {
+  position: fixed;
+  top: var(--space-margin);
+}
+
+/* Project page: held on the nav line while the images scroll, then
+   it scrolls up, resting one title gap below the last image (like
+   "Related projects" above the previews). It leaves at the end of
+   .project__body; that gap is the bottom padding of .project__images,
+   since a sticky element never enters its own container's padding.
+   It takes no height, so the images don't move. */
+.nav-title--sticky {
+  position: sticky;
+  top: var(--space-margin);
+  height: 0;
+}
+
 [aria-current="page"] {
   font-weight: var(--nav-current-weight);
   font-style: var(--nav-current-style);
@@ -332,34 +371,14 @@ body {
   flex-direction: column;
   align-items: center;
   gap: var(--space-project-gap);
-  padding: var(--space-stage) var(--space-margin) 0;
+  /* The bottom space is the project name's resting place (see .nav-title--sticky). */
+  padding: var(--space-stage) var(--space-margin) var(--space-title);
 }
 
 .project__images img {
   width: 100%;
   height: calc(100svh - 2 * var(--space-stage));
   object-fit: contain;
-}
-
-/* Project name (large screens only), at the bottom center. Its place
-   in the page is right below the last image, as far from it as
-   "Related projects" is from the previews; "sticky" holds it at the
-   bottom of the screen until that place scrolls into view, then it
-   leaves with the last image, like a closing line. Readable over
-   photos like the nav. */
-.project__caption {
-  position: sticky;
-  bottom: var(--space-margin);
-  margin-top: var(--space-title);
-  text-align: center;
-  color: var(--nav-color);
-  mix-blend-mode: var(--nav-blend);
-}
-
-@media (max-width: 1023px) {
-  .project__caption {
-    display: none;
-  }
 }
 
 /* The last screen, on an otherwise white screen: the previews sit
@@ -371,7 +390,7 @@ body {
   justify-items: center;
   min-height: 100vh;
   min-height: 100svh;
-  margin-top: var(--space-project-end);
+  margin-top: calc(var(--space-project-end) - var(--space-title)); /* the rest is below the images */
   padding: 0 var(--space-margin);
 }
 
@@ -435,7 +454,8 @@ body {
     padding-top: var(--space-margin);
   }
 
-  .nav__links {
+  .nav__links,
+  .nav-title {
     display: none;
   }
 

@@ -20,17 +20,18 @@ eleventyComputed:
     <main class="project">
       <h1 class="visually-hidden">{{ project.name }}, {{ project.type }}</h1>
 
-      <div class="project__images">
-        {%- for image in project.images %}
-        <img src="{{ image }}" alt="{{ project.name }}, image {{ loop.index }} of {{ project.images | length }}"{% if not loop.first %} loading="lazy"{% endif %} decoding="async" />
-        {%- endfor %}
-      </div>
+      {#- The project name sits in the middle of the nav while the images
+          scroll, and leaves with the last image (see site.css). The
+          heading already names the project, so screen readers skip it. #}
+      <div class="project__body">
+        <p class="nav-title nav-title--sticky" aria-hidden="true">{{ project.name }}</p>
 
-      {#- Large screens: the project name at the bottom center while the
-          images scroll, then resting below the last image (see
-          site.css). The image counter is the mouse pointer. The heading
-          already names the project, so screen readers skip this. #}
-      <p class="project__caption" aria-hidden="true">{{ project.name }}</p>
+        <div class="project__images">
+          {%- for image in project.images %}
+          <img src="{{ image }}" alt="{{ project.name }}, image {{ loop.index }} of {{ project.images | length }}"{% if not loop.first %} loading="lazy"{% endif %} decoding="async" />
+          {%- endfor %}
+        </div>
+      </div>
 
       <section class="project__more">
         <h2 class="project__more-title" id="related">Related projects</h2>

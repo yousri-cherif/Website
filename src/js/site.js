@@ -26,20 +26,28 @@ function initMenu() {
 
 // Home: click the left half for the previous image, the right half for the next.
 // With a mouse, the counter is the pointer (see createCounterCursor).
+// The nav names and links the project of the current image, if it has one.
 function initHome() {
   const stage = document.querySelector(".stage");
   if (!stage) return;
 
   const images = [...stage.querySelectorAll("img")];
   const counter = document.querySelector(".counter");
+  const projectLink = document.querySelector(".nav-title a");
   const cursor = createCounterCursor();
   let current = 0;
 
   const show = (index) => {
     images[current].hidden = true;
     current = (index + images.length) % images.length;
-    images[current].hidden = false;
+    const image = images[current];
+    image.hidden = false;
     counter.textContent = cursor.textContent = `${current + 1}/${images.length}`;
+
+    const { project, url } = image.dataset;
+    projectLink.hidden = !project;
+    projectLink.textContent = project ?? "";
+    projectLink.href = url ?? "";
   };
 
   document.addEventListener("click", (e) => {
