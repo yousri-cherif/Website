@@ -20,21 +20,19 @@ eleventyComputed:
     <main class="project">
       <h1 class="visually-hidden">{{ project.name }}, {{ project.type }}</h1>
 
-      {#- The project name sits in the middle of the nav while the images
-          scroll, and leaves with the last image (see site.css). The
-          heading already names the project, so screen readers skip it. #}
-      <div class="project__body">
-        <p class="nav-title nav-title--sticky" aria-hidden="true">{{ project.name }}</p>
+      {#- The middle of the nav: the project name while the images scroll,
+          then "Related projects" (the script switches it; see site.js).
+          The headings say the same to screen readers, so they skip it. #}
+      <p class="nav-title nav-title--fixed" aria-hidden="true" data-end-text="Related projects">{{ project.name }}</p>
 
-        <div class="project__images">
-          {%- for image in project.images %}
-          <img src="{{ image }}" alt="{{ project.name }}, image {{ loop.index }} of {{ project.images | length }}"{% if not loop.first %} loading="lazy"{% endif %} decoding="async" />
-          {%- endfor %}
-        </div>
+      <div class="project__images">
+        {%- for image in project.images %}
+        <img src="{{ image }}" alt="{{ project.name }}, image {{ loop.index }} of {{ project.images | length }}"{% if not loop.first %} loading="lazy"{% endif %} decoding="async" />
+        {%- endfor %}
       </div>
 
       <section class="project__more">
-        <h2 class="project__more-title" id="related">Related projects</h2>
+        <h2 class="visually-hidden" id="related">Related projects</h2>
         <nav class="project__more-list" aria-labelledby="related">
           {%- for step in range(1, count) %}
           {%- set other = projects[(index + step) % count] %}

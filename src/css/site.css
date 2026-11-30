@@ -142,22 +142,11 @@ body {
   pointer-events: auto;
 }
 
-/* Home: always there, the text changes with the image. */
+/* Always there; on Home the text changes with the image, on project
+   pages it turns into "Related projects" after the last image. */
 .nav-title--fixed {
   position: fixed;
   top: var(--space-margin);
-}
-
-/* Project page: held on the nav line while the images scroll, then
-   it scrolls up, resting one title gap below the last image (like
-   "Related projects" above the previews). It leaves at the end of
-   .project__body; that gap is the bottom padding of .project__images,
-   since a sticky element never enters its own container's padding.
-   It takes no height, so the images don't move. */
-.nav-title--sticky {
-  position: sticky;
-  top: var(--space-margin);
-  height: 0;
 }
 
 [aria-current="page"] {
@@ -371,8 +360,7 @@ body {
   flex-direction: column;
   align-items: center;
   gap: var(--space-project-gap);
-  /* The bottom space is the project name's resting place (see .nav-title--sticky). */
-  padding: var(--space-stage) var(--space-margin) var(--space-title);
+  padding: var(--space-stage) var(--space-margin) 0;
 }
 
 .project__images img {
@@ -382,21 +370,16 @@ body {
 }
 
 /* The last screen, on an otherwise white screen: the previews sit
-   exactly in the middle (between two equal rows of space), and
-   "Related projects" sits at the bottom of the row above them. */
+   exactly in the middle. "Related projects" is in the nav (see
+   .nav-title). */
 .project__more {
-  display: grid;
-  grid-template-rows: 1fr auto 1fr;
-  justify-items: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   min-height: 100vh;
   min-height: 100svh;
-  margin-top: calc(var(--space-project-end) - var(--space-title)); /* the rest is below the images */
+  margin-top: var(--space-project-end);
   padding: 0 var(--space-margin);
-}
-
-.project__more-title {
-  align-self: end;
-  padding-bottom: var(--space-title);
 }
 
 .project__more-list {

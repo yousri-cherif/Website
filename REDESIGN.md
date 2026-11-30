@@ -18,10 +18,10 @@ The Figma file (Website 2.0) is the visual reference.
 
 **Project** (opened from Index, at `/projects/<slug>/`)
 - Images scroll vertically, centered, each fitted in a frame one screen tall (portrait and landscape alike), with about a sixth of a screen between them.
-- After the last image, half a screen of white, then other projects as previews in a row, exactly in the middle of the screen, with "Related projects" (body text, like the Index list) centered 96px above them: 4 on large screens, 3 on medium ones (up to 1023px), 2 on phones. Fixed heights (280px, 200px on phones); on very narrow screens they shrink to stay inside the margins. Picked at random on each visit (never the current one). Clicking one opens that project. Without JavaScript, the next ones in the list show.
+- After the last image, half a screen of white, then other projects as previews in a row, exactly in the middle of the screen: 4 on large screens, 3 on medium ones (up to 1023px), 2 on phones. Fixed heights (280px, 200px on phones); on very narrow screens they shrink to stay inside the margins. Picked at random on each visit (never the current one). Clicking one opens that project. Without JavaScript, the next ones in the list show.
 - Scrolled to the very end, only those previews are visible, centered on an otherwise white screen.
 - The nav stays fixed on top.
-- The project name sits in the middle of the nav (centered on the page) while the images scroll, and, once the last image has gone 96px past it (the same gap as between "Related projects" and the previews), scrolls up with it, so the Related projects screen has an empty middle. Not a link. Hidden on phones, like Index and Info.
+- The middle of the nav (centered on the page) shows the project name while the images scroll, and switches to "Related projects" once the last image has scrolled past it; scrolling back up switches it back. There is no other "Related projects" text on the page. Not a link. Hidden on phones, like Index and Info.
 - With a mouse, the pointer is the image counter, the same one as on Home (3/13): it shows the image at the middle of the screen and updates while scrolling, up or down. Over links (nav, Related projects) the normal pointer shows.
 
 **Info**

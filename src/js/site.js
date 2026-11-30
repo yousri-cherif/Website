@@ -6,6 +6,7 @@ initHome();
 initIndexPreview();
 initProjectSuggestions();
 initProjectCounter();
+initProjectTitle();
 
 // Small screens: Menu opens a full-screen menu and turns into Close.
 // The visible word is the button's name, so only aria-expanded changes.
@@ -132,6 +133,26 @@ function initProjectCounter() {
     const middle = window.innerHeight / 2;
     const reached = images.filter((image) => image.getBoundingClientRect().top <= middle).length;
     cursor.textContent = `${Math.max(reached, 1)}/${images.length}`;
+  }
+
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  update();
+}
+
+// Project page: the middle of the nav names the project while the
+// images scroll, and says "Related projects" once the last image has
+// scrolled past it.
+function initProjectTitle() {
+  const title = document.querySelector(".project .nav-title");
+  if (!title) return;
+
+  const images = document.querySelector(".project__images");
+  const { textContent: name, dataset: { endText } } = title;
+
+  function update() {
+    const done = images.getBoundingClientRect().bottom < title.getBoundingClientRect().top;
+    title.textContent = done ? endText : name;
   }
 
   window.addEventListener("scroll", update, { passive: true });
