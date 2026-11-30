@@ -87,25 +87,6 @@ body {
   padding: 0 var(--space-margin);
 }
 
-/* Two items meeting at the middle of the page grid (columns 5–8): the
-   first ends where column 6 ends, the second starts where column 7
-   starts, one gutter apart, lined up with the page content. Used for
-   Index / Info. */
-.center-pair {
-  grid-column: 5 / span 4;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  column-gap: var(--space-gutter);
-}
-
-.center-pair > :first-child {
-  justify-self: end;
-}
-
-.center-pair > :last-child {
-  justify-self: start;
-}
-
 /* ---------- Nav ---------- */
 
 .nav {
@@ -129,17 +110,15 @@ body {
   text-transform: var(--name-case);
 }
 
-/* Index and Info: a center pair (see Base), so Index ends at the
-   Index preview's right edge and Info starts with the page content.
-   Their ( ) hang outside the words. */
+/* Index and Info on the right, one gutter apart, Info ending at the
+   right margin. Their ( ) hang outside the words (Info's in the margin),
+   so the words stay aligned. The middle of the bar stays empty. */
 .nav__links {
-  white-space: nowrap;
-}
-
-/* "Grid": plain text for now, a placeholder for a future grid view. */
-.nav__grid {
-  grid-column: 9 / span 4;
+  grid-column: 9 / -1;
   justify-self: end;
+  display: flex;
+  gap: var(--space-gutter);
+  white-space: nowrap;
 }
 
 [aria-current="page"] {
@@ -456,8 +435,7 @@ body {
     padding-top: var(--space-margin);
   }
 
-  .nav__links,
-  .nav__grid {
+  .nav__links {
     display: none;
   }
 
