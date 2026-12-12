@@ -18,7 +18,7 @@ The Figma file (Website 2.0) is the visual reference.
 
 **Project** (opened from Index, at `/projects/<slug>/`)
 - Images scroll vertically, centered, each fitted in a frame one screen tall (portrait and landscape alike), with about a sixth of a screen between them.
-- After the last image, the ending, alone on an otherwise white screen when scrolled to the very end: no text, only small previews of other projects, picked at random on each visit: 5, 4 on tablets (under 1024px), 3 on phones; on one line centered on the page, 16px apart, all the same height (landscape as tall as portrait), a fixed size per screen width: 88px on phones and tablets, 112px on laptops, 140px from 1920px wide. The screen height never changes it. If wide landscape previews still don't fit on the line, the last ones drop out (also for the Tab key).
+- After the last image, the ending, alone on an otherwise white screen when scrolled to the very end: no text, only small previews of other projects, picked at random on each visit: 5, 4 on tablets (under 1024px), 3 on phones; on one line centered on the page, 16px apart, all the same height (landscape as tall as portrait), a fixed size per screen width: 104px on phones and tablets, 120px on laptops, 148px from 1920px wide. The screen height never changes it. If wide landscape previews still don't fit on the line, the last ones drop out (also for the Tab key).
 - The nav stays fixed on top.
 - The middle of the nav (centered on the page) shows the project name and type ("Wael, personal"). Not a link. Hidden on phones, like Index and Info.
 - With a mouse, the pointer is the image counter, the same one as on Home (3/13): it shows the image at the middle of the screen and updates while scrolling, up or down. Once the last image has passed the middle of the screen, it says "Similar projects" instead. Over links (nav, other projects) the normal pointer shows.
@@ -47,7 +47,7 @@ The Figma file (Website 2.0) is the visual reference.
 - Every value (font, text sizes, colors, margins, spacing, columns) lives in `src/css/tokens.css`. Change it there and it updates on every page.
 - `src/css/site.css` only references tokens and holds no raw values.
 - Text roles: body, heading, nav, button and caption. Today they're all 12/16; to change a role, point it to another size.
-- Mobile breakpoint: 767px. It's written in both `tokens.css` and `site.css`, because CSS can't use a variable inside a media query. Two more breakpoints, only in `tokens.css`, that change only the previews at the end of a project page: tablets (up to 1023px: 4 previews, 88px) and big screens (from 1920px: 140px).
+- Mobile breakpoint: 767px. It's written in both `tokens.css` and `site.css`, because CSS can't use a variable inside a media query. Two more breakpoints, only in `tokens.css`, that change only the previews at the end of a project page: tablets (up to 1023px: 4 previews, 104px) and big screens (from 1920px: 148px).
 - No animations for now. Things appear and disappear instantly.
 
 ## Code

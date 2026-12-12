@@ -83,9 +83,9 @@
 
   /* End of a project page: small previews of other projects, all the
      same height, portrait and landscape alike. A fixed size per screen
-     width: 88px on phones and tablets, 112px on laptops, 140px on big
+     width: 104px on phones and tablets, 120px on laptops, 148px on big
      screens (breakpoints below). */
-  --project-thumb-height: 112px;
+  --project-thumb-height: 120px;
   --space-thumb-gap: 16px;         /* between those previews */
   --project-thumb-count: 5;        /* how many: 5, 4 on tablets, 3 on phones */
 
@@ -103,7 +103,7 @@
    Only the size of the previews at the end of a project page changes. */
 @media (min-width: 1920px) {
   :root {
-    --project-thumb-height: 140px;
+    --project-thumb-height: 148px;
   }
 }
 
@@ -112,7 +112,7 @@
 @media (max-width: 1023px) {
   :root {
     --project-thumb-count: 4;
-    --project-thumb-height: 88px;
+    --project-thumb-height: 104px;
   }
 }
 
