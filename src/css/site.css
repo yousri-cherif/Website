@@ -70,6 +70,12 @@ body {
   background: var(--color-selection-background);
 }
 
+/* Only text is selectable: a drag across the page never darkens photos. */
+img {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
 /* Hidden on screen, still read by screen readers and search engines */
 .visually-hidden {
   position: absolute;

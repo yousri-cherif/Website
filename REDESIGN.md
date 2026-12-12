@@ -40,7 +40,7 @@ The Figma file (Website 2.0) is the visual reference.
 
 ## Type and grid
 - Ubuntu Sans 12/16 everywhere (Regular, Medium, Italic, Medium Italic). Pure black `#000` on pure white `#fff`, never grey.
-- Selected text: white on black, as on anadominguez.es.
+- Selected text: white on black, as on anadominguez.es. Photos can't be selected, so a drag across the page never darkens them.
 - Grid after the Vignelli Canon: one unit, the 18px line height. Side margins and gutters are one unit (tight margins give tension); every vertical space is a whole number of units (paragraphs 1, sections 3, photo gaps 7, page top 8), so text and photos sit on the same lines.
 - Columns chosen for the content, not as fine as possible: 6 on desktop, 4 on tablets (up to 1023px), 2 on phones. Index list and Info text start in the right half (column 4 of 6, 3 of 4). The name spans the first 2 columns, Index and Info the last 2.
 - TRIAL ONLY: press G to show the grid columns.
