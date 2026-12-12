@@ -13,12 +13,12 @@ The Figma file (Website 2.0) is the visual reference.
 **Index**
 - A plain list: `Name, type`. Types are editorial, commercial or personal only.
 - No numbers, years or lines.
-- Desktop: hovering a line shows a small preview image (2 columns, top-aligned with the list) and sets the line in italic.
+- Desktop: hovering a line shows a small preview image (1 column, the one left of the list, top-aligned with it) and sets the line in italic.
 - Mobile: no hover, so tapping a line opens the project.
 
 **Project** (opened from Index, at `/projects/<slug>/`)
-- Images scroll vertically, centered, each as big as fits the screen (portrait and landscape alike), but never under 600px tall: on very short windows they stop shrinking and you scroll through each. No invisible frame around a photo, so on narrow screens the space between two photos is just the gap, with about a sixth of a screen between them.
-- After the last image, the ending, alone on an otherwise white screen when scrolled to the very end: no text, only small previews of other projects, picked at random on each visit: 5, 4 on tablets (under 1024px), 3 on phones; on one line centered on the page, 16px apart, all the same height (landscape as tall as portrait), a fixed size per screen width: 104px on phones and tablets, 120px on laptops, 148px from 1920px wide. The screen height never changes it. If wide landscape previews still don't fit on the line, the last ones drop out (also for the Tab key).
+- Images scroll vertically, centered, sized by the page width only (like Intini, Sasha Satchi, Yu Mei): 2 grid columns wide, centered (columns 3–4 of 6 on desktop, 2–3 of 4 on tablets, both columns on phones), 126px (7 lines) apart. The screen height changes nothing: portrait photos are taller than landscape ones, and on short screens you scroll through a photo.
+- After the last image, the ending, alone on an otherwise white screen when scrolled to the very end: no text, only previews of 4 other projects, picked at random on each visit, exactly as wide as the photos above: that width split into 4 equal sub-columns, 18px apart (2 per grid column, so the middle gap falls on the gutter between the columns), each preview cropped to 4:5. The same on every screen: about 99 × 124px on a 1440px laptop, 71 × 89px on a phone.
 - The nav stays fixed on top.
 - The middle of the nav (centered on the page) shows the project name and type ("Wael, personal"). Not a link. Hidden on phones, like Index and Info.
 - With a mouse, the pointer is the image counter, the same one as on Home (3/13): it shows the image at the middle of the screen and updates while scrolling, up or down. Once the last image has passed the middle of the screen, it says "Similar projects" instead. Over links (nav, other projects) the normal pointer shows.
@@ -41,13 +41,15 @@ The Figma file (Website 2.0) is the visual reference.
 ## Type and grid
 - Ubuntu Sans 12/16 everywhere (Regular, Medium, Italic, Medium Italic). Pure black `#000` on pure white `#fff`, never grey.
 - Selected text: white on black, as on anadominguez.es.
-- Desktop grid: 12 columns, 20px margin, 24px gutter.
+- Grid after the Vignelli Canon: one unit, the 18px line height. Side margins and gutters are one unit (tight margins give tension); every vertical space is a whole number of units (paragraphs 1, sections 3, photo gaps 7, page top 8), so text and photos sit on the same lines.
+- Columns chosen for the content, not as fine as possible: 6 on desktop, 4 on tablets (up to 1023px), 2 on phones. Index list and Info text start in the right half (column 4 of 6, 3 of 4). The name spans the first 2 columns, Index and Info the last 2.
+- TRIAL ONLY: press G to show the grid columns.
 
 ## Design system
 - Every value (font, text sizes, colors, margins, spacing, columns) lives in `src/css/tokens.css`. Change it there and it updates on every page.
 - `src/css/site.css` only references tokens and holds no raw values.
 - Text roles: body, heading, nav, button and caption. Today they're all 12/16; to change a role, point it to another size.
-- Mobile breakpoint: 767px. It's written in both `tokens.css` and `site.css`, because CSS can't use a variable inside a media query. Two more breakpoints, only in `tokens.css`, that change only the previews at the end of a project page: tablets (up to 1023px: 4 previews, 104px) and big screens (from 1920px: 148px).
+- Mobile breakpoint: 767px. It's written in both `tokens.css` and `site.css`, because CSS can't use a variable inside a media query. One more breakpoint, only in `tokens.css`: tablets (up to 1023px: 4 columns).
 - No animations for now. Things appear and disappear instantly.
 
 ## Code

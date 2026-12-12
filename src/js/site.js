@@ -6,6 +6,7 @@ initHome();
 initHoverPreview(".projects", ".preview img"); // Index
 initProjectCounter();
 initMoreThumbs();
+initGridOverlay();
 
 // Small screens: Menu opens a full-screen menu and turns into Close.
 // The visible word is the button's name, so only aria-expanded changes.
@@ -138,9 +139,7 @@ function initProjectCounter() {
 }
 
 // Project page, the ending: shuffles the other projects on each visit
-// and shows as many as --project-thumb-count says (5, 4 on tablets, 3 on
-// phones). One that still doesn't fit on the line is hidden by CSS and
-// leaves the Tab order (inert).
+// and keeps as many as --project-thumb-count says.
 function initMoreThumbs() {
   const thumbs = document.querySelector(".project__more-thumbs");
   if (!thumbs) return;
@@ -150,15 +149,23 @@ function initMoreThumbs() {
     const j = Math.floor(Math.random() * (i + 1));
     [links[i], links[j]] = [links[j], links[i]];
   }
-  thumbs.replaceChildren(...links);
+  const count = Number(getComputedStyle(thumbs).getPropertyValue("--project-thumb-count"));
+  thumbs.replaceChildren(...links.slice(0, count));
+}
 
-  function update() {
-    const count = Number(getComputedStyle(thumbs).getPropertyValue("--project-thumb-count"));
-    links.forEach((link, i) => (link.hidden = i >= count));
-    for (const link of links) link.inert = link.offsetTop > links[0].offsetTop;
-  }
+// TRIAL ONLY: press G to show or hide the grid columns over the page.
+// Remove before launch.
+function initGridOverlay() {
+  const grid = document.createElement("div");
+  grid.className = "grid-overlay";
+  grid.hidden = true;
+  grid.setAttribute("aria-hidden", "true");
+  document.body.append(grid);
 
-  window.addEventListener("resize", update);
-  for (const link of links) link.querySelector("img").addEventListener("load", update); // widths change as they load
-  update();
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "g" || e.metaKey || e.ctrlKey) return;
+    const columns = Number(getComputedStyle(grid).getPropertyValue("--grid-columns")); // 6, 4 on tablets, 2 on phones
+    grid.replaceChildren(...Array.from({ length: columns }, () => document.createElement("span")));
+    grid.hidden = !grid.hidden;
+  });
 }

@@ -57,22 +57,29 @@
   --nav-current-style: italic;
   --project-hover-style: italic;                    /* hovered project */
 
-  /* ---------- Layout ---------- */
-  --grid-columns: 12;
-  --space-margin: 20px;     /* outer page margin */
-  --space-gutter: 24px;     /* gap between grid columns */
-  --space-page-top: 148px;  /* where Index and Info content starts */
-  --space-page-bottom: 80px;
-  --space-section: 48px;    /* between About and Contact */
-  --space-paragraph: 16px;  /* between paragraphs */
-  --space-stage: 72px;      /* Home image distance from top and bottom (36px clear of nav and counter) */
-  --space-project-gap: 16vh;  /* between images on a project page */
-  --project-image-min-height: 600px; /* project photos fit the screen height, but never get smaller than this */
+  /* ---------- Layout ----------
+     One unit for everything, as in the Vignelli Canon: the line height
+     of the text. Gutters and side margins are one unit (tight margins
+     give tension), and every vertical space is a whole number of units,
+     so text and images sit on the same horizontal lines.
+     Columns are chosen for the content, not as fine as possible:
+     6 on desktop, 4 on tablets, 2 on phones (breakpoints below). */
+  --space-unit: var(--leading-s); /* 18px */
+  --grid-columns: 6;
+  --space-margin: var(--space-unit);  /* outer page margin */
+  --space-gutter: var(--space-unit);  /* between grid columns */
+  --space-page-top: calc(8 * var(--space-unit));    /* where Index and Info content starts */
+  --space-page-bottom: calc(4 * var(--space-unit));
+  --space-section: calc(3 * var(--space-unit));     /* between About and Contact */
+  --space-paragraph: var(--space-unit);             /* between paragraphs */
+  --space-stage: calc(4 * var(--space-unit));       /* Home and project photos: distance from the top (and bottom on Home) */
+  --space-project-gap: calc(7 * var(--space-unit)); /* between photos on a project page */
+  --project-image-columns: 2; /* width of a project photo, in grid columns, centered */
 
-  --content-column-start: 7; /* Index list and Info text */
-  --info-column-span: 4;
-  --preview-column-start: 5; /* Index hover preview */
-  --preview-column-span: 2;
+  --content-column-start: 4; /* Index list and Info text: the right half */
+  --info-column-span: 2;
+  --preview-column-start: 3; /* Index hover preview */
+  --preview-column-span: 1;
 
   /* ---------- Components ---------- */
   /* The nav floats over photos on project pages. Paper-colored text
@@ -82,13 +89,11 @@
   --nav-blend: difference;
 
 
-  /* End of a project page: small previews of other projects, all the
-     same height, portrait and landscape alike. A fixed size per screen
-     width: 104px on phones and tablets, 120px on laptops, 148px on big
-     screens (breakpoints below). */
-  --project-thumb-height: 120px;
-  --space-thumb-gap: 16px;         /* between those previews */
-  --project-thumb-count: 5;        /* how many: 5, 4 on tablets, 3 on phones */
+  /* End of a project page: previews of other projects, picked at
+     random, across the photo width (2 per grid column, on every
+     screen), all cropped to one shape. */
+  --project-thumb-count: 4;
+  --project-thumb-ratio: 4 / 5;
 
   --bracket-gap: 1px;    /* between a word and its ( ) */
 
@@ -100,20 +105,12 @@
   --hit-area: 44px; /* minimum tap target */
 }
 
-/* ---------- Big screens ----------
-   Only the size of the previews at the end of a project page changes. */
-@media (min-width: 1920px) {
-  :root {
-    --project-thumb-height: 148px;
-  }
-}
-
-/* ---------- Tablets (and phones) ----------
-   Only the previews at the end of a project page change. */
+/* ---------- Tablets (and phones) ---------- */
 @media (max-width: 1023px) {
   :root {
-    --project-thumb-count: 4;
-    --project-thumb-height: 104px;
+    --grid-columns: 4;
+    --content-column-start: 3;
+    --preview-column-start: 2;
   }
 }
 
@@ -122,8 +119,7 @@
    is also written in site.css. Change both together. */
 @media (max-width: 767px) {
   :root {
-    --grid-columns: 1;
-    --space-page-top: 112px;
-    --project-thumb-count: 3;
+    --grid-columns: 2;
+    --space-page-top: calc(6 * var(--space-unit));
   }
 }
