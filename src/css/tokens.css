@@ -82,11 +82,10 @@
 
 
   /* End of a project page: small previews of other projects, all the
-     same height, portrait and landscape alike. The laptop size
-     (1440x900) is the minimum; taller screens get the same share of
-     the screen height, up to a maximum. Narrower screens never make
-     them smaller. */
-  --project-thumb-height: clamp(88px, 9.8svh, 160px);
+     same height, portrait and landscape alike. A fixed size per screen
+     width: 88px on phones and tablets, 112px on laptops, 140px on big
+     screens (breakpoints below). */
+  --project-thumb-height: 112px;
   --space-thumb-gap: 16px;         /* between those previews */
   --project-thumb-count: 5;        /* how many: 5, 4 on tablets, 3 on phones */
 
@@ -100,11 +99,20 @@
   --hit-area: 44px; /* minimum tap target */
 }
 
-/* ---------- Tablets ----------
-   Only the number of previews at the end of a project page changes. */
+/* ---------- Big screens ----------
+   Only the size of the previews at the end of a project page changes. */
+@media (min-width: 1920px) {
+  :root {
+    --project-thumb-height: 140px;
+  }
+}
+
+/* ---------- Tablets (and phones) ----------
+   Only the previews at the end of a project page change. */
 @media (max-width: 1023px) {
   :root {
     --project-thumb-count: 4;
+    --project-thumb-height: 88px;
   }
 }
 
