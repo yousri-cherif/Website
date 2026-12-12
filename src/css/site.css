@@ -142,8 +142,7 @@ body {
   pointer-events: auto;
 }
 
-/* Always there; on Home the text changes with the image, on project
-   pages it turns into "Related projects" after the last image. */
+/* Always there; on Home the text changes with the image. */
 .nav-title--fixed {
   position: fixed;
   top: var(--space-margin);
@@ -369,63 +368,38 @@ body {
   object-fit: contain;
 }
 
-/* The last screen, on an otherwise white screen: the previews sit
-   exactly in the middle. "Related projects" is in the nav (see
-   .nav-title). */
+/* The last screen, on an otherwise white screen, leads to other
+   projects: small previews, all the same height, close together
+   (tokens), on one line centered on the page. No text. The line is one
+   preview tall: previews that don't fit wrap out of it and stay hidden
+   (site.js takes them out of the Tab order), so narrower screens show
+   fewer (5, 4, 3...) without a breakpoint. */
 .project__more {
   display: flex;
   justify-content: center;
   align-items: center;
   min-height: 100vh;
   min-height: 100svh;
-  margin-top: var(--space-project-end);
   padding: 0 var(--space-margin);
 }
 
-.project__more-list {
+.project__more-thumbs {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  align-items: center;
-  gap: var(--space-gutter);
-  min-width: 0;
-  max-width: 100%;
+  gap: var(--space-thumb-gap);
+  height: var(--project-thumb-height);
+  overflow: hidden;
 }
 
-/* Previews have a fixed height (token). If a screen is too narrow for
-   the row, they shrink to fit inside the margins instead of overflowing:
-   the links may shrink, and each photo scales down within its link. */
-.project__more-list a {
-  min-width: 0;
-}
-
-.project__more-list img {
+.project__more-thumbs img {
   height: var(--project-thumb-height);
   width: auto;
-  max-width: 100%;
-  object-fit: contain;
-}
-
-/* How many previews show: 4, then 3 on medium screens, 2 on small ones
-   (see Small screens). Hidden ones never load their image. CSS can't
-   use a variable in a selector, so the counts are written here. */
-.project__more-list a:nth-child(n + 5) {
-  display: none;
-}
-
-@media (max-width: 1023px) {
-  .project__more-list a:nth-child(n + 4) {
-    display: none;
-  }
 }
 
 /* ---------- Small screens (breakpoint also in tokens.css) ---------- */
 
 @media (max-width: 767px) {
-  /* Project page: two previews */
-  .project__more-list a:nth-child(n + 3) {
-    display: none;
-  }
-
   /* Nav: name left, menu button right */
   .nav {
     grid-template-columns: 1fr auto;

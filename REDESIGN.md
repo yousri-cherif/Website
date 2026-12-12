@@ -18,11 +18,10 @@ The Figma file (Website 2.0) is the visual reference.
 
 **Project** (opened from Index, at `/projects/<slug>/`)
 - Images scroll vertically, centered, each fitted in a frame one screen tall (portrait and landscape alike), with about a sixth of a screen between them.
-- After the last image, half a screen of white, then other projects as previews in a row, exactly in the middle of the screen: 4 on large screens, 3 on medium ones (up to 1023px), 2 on phones. Fixed heights (280px, 200px on phones); on very narrow screens they shrink to stay inside the margins. Picked at random on each visit (never the current one). Clicking one opens that project. Without JavaScript, the next ones in the list show.
-- Scrolled to the very end, only those previews are visible, centered on an otherwise white screen.
+- After the last image, the ending, alone on an otherwise white screen when scrolled to the very end: no text, only small previews of up to 5 other projects, picked at random on each visit, on one line centered on the page, 16px apart, all the same height (landscape as tall as portrait): 88px on a 1440x900 laptop as in the Figma, growing with taller screens (9.8% of the screen height) up to 160px, never smaller on narrow screens. When the line doesn't fit, the last previews drop out (5, 4, 3 on phones), with no breakpoint; the hidden ones are also skipped by the Tab key.
 - The nav stays fixed on top.
-- The middle of the nav (centered on the page) shows the project name while the images scroll, and switches to "Related projects" once the last image has scrolled past it; scrolling back up switches it back. There is no other "Related projects" text on the page. Not a link. Hidden on phones, like Index and Info.
-- With a mouse, the pointer is the image counter, the same one as on Home (3/13): it shows the image at the middle of the screen and updates while scrolling, up or down. Over links (nav, Related projects) the normal pointer shows.
+- The middle of the nav (centered on the page) shows the project name and type ("Wael, personal"). Not a link. Hidden on phones, like Index and Info.
+- With a mouse, the pointer is the image counter, the same one as on Home (3/13): it shows the image at the middle of the screen and updates while scrolling, up or down. Once the last image has passed the middle of the screen, it says "Similar projects" instead. Over links (nav, other projects) the normal pointer shows.
 
 **Info**
 - No photo.
@@ -54,7 +53,7 @@ The Figma file (Website 2.0) is the visual reference.
 ## Code
 - The site is built with Eleventy: templates in `src/` become plain HTML in `_site/` (not committed).
 - Content lives in `content/`, edited in Pages CMS (setup in `.pages.yml`); design and layout stay in code:
-  - `content/projects.json`: every project (name, type, status shown/hidden, images, preview image), in Index order. The preview image shows on Index and under Related projects; if empty, the first image is used. A shown project gets its page, its Index line and a place among the "more projects". Its web address comes from its name.
+  - `content/projects.json`: every project (name, type, status shown/hidden, images, preview image), in Index order. The preview image shows on Index and at the end of project pages; if empty, the first image is used. A shown project gets its page, its Index line and a place among the "more projects". Its web address comes from its name.
   - `content/home.json`: the Home images, in order.
   - `content/info.json`: the Info text (about, Instagram, email, contact note).
   - `src/_data/` reads these files and shapes them for the pages (only shown projects, web addresses). `lib/` holds the helpers.
@@ -67,7 +66,7 @@ The Figma file (Website 2.0) is the visual reference.
     - Install or update it on a Mac: copy the `.workflow` to `~/Library/Services/`. It expects the repo at `~/Developer/Website`.
   - Names: lowercase with dashes, `project-number.jpg` (e.g. `alaia-01.jpg`). Order is set in the CMS, not by the number.
   - The build stops if an original is over 10 MB (`lib/check-images.js`), so camera files never land in Git's history.
-- One script for all pages: `src/js/site.js` (mobile menu, Home click, Index hover, related projects shuffle, project counter).
+- One script for all pages: `src/js/site.js` (mobile menu, Home click, Index hover preview, project counter, project-end previews).
 - Home: clicking the left half of the screen goes to the previous image, the right half to the next. Arrow keys work too: right and up go forward (the counter goes up), left and down go back. With a mouse, the cursor is replaced by the counter (1/4) that follows it and inverts over photos; over the nav and links it returns to normal (shared with project pages). On touch screens the counter stays at the bottom center.
 - Preview on your Mac: run `npm start` in the project folder, then open http://localhost:4321. It rebuilds and reloads on every change.
 

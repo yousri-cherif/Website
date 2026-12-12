@@ -3,10 +3,9 @@
 
 initMenu();
 initHome();
-initIndexPreview();
-initProjectSuggestions();
+initHoverPreview(".projects", ".preview img"); // Index
 initProjectCounter();
-initProjectTitle();
+initMoreThumbs();
 
 // Small screens: Menu opens a full-screen menu and turns into Close.
 // The visible word is the button's name, so only aria-expanded changes.
@@ -93,36 +92,33 @@ function isOverControl(target) {
   return target.closest("a, button, .nav, .menu");
 }
 
-// Index: hovering a project shows its preview image. The italic is pure CSS.
-function initIndexPreview() {
-  const preview = document.querySelector(".preview img");
-  if (!preview) return;
+// Index: hovering a line of the list
+// shows that project's preview image. Moving from one line to the next
+// only swaps the image; it hides only when the mouse leaves the list,
+// so nothing flickers in between. The italic is pure CSS.
+function initHoverPreview(listSelector, previewSelector) {
+  const list = document.querySelector(listSelector);
+  const preview = document.querySelector(previewSelector);
+  if (!list || !preview) return;
 
-  for (const row of document.querySelectorAll(".projects li")) {
+  for (const row of list.querySelectorAll("li")) {
     new Image().src = row.dataset.preview; // preload, so the preview appears instantly
 
     row.addEventListener("mouseenter", () => {
       preview.src = row.dataset.preview;
       preview.hidden = false;
     });
-    row.addEventListener("mouseleave", () => {
-      preview.hidden = true;
-    });
   }
-}
 
-// Project page: the page lists every other project and CSS shows the
-// first few (how many depends on the screen width). Shuffling the list
-// makes those few a random pick on each visit.
-function initProjectSuggestions() {
-  const list = document.querySelector(".project__more-list");
-  if (!list) return;
-
-  list.append(...shuffle([...list.querySelectorAll("a")]));
+  list.addEventListener("mouseleave", () => {
+    preview.hidden = true;
+  });
 }
 
 // Project page: the counter pointer (3/13) shows the image at the middle
-// of the screen. Between two images it keeps the one just passed.
+// of the screen. Between two images it keeps the one just passed. Once
+// the last image has left the middle, the ending is there and the
+// pointer says "Similar projects".
 function initProjectCounter() {
   const images = [...document.querySelectorAll(".project__images img")];
   if (!images.length) return;
@@ -132,7 +128,8 @@ function initProjectCounter() {
   function update() {
     const middle = window.innerHeight / 2;
     const reached = images.filter((image) => image.getBoundingClientRect().top <= middle).length;
-    cursor.textContent = `${Math.max(reached, 1)}/${images.length}`;
+    const pastImages = images.at(-1).getBoundingClientRect().bottom <= middle;
+    cursor.textContent = pastImages ? "Similar projects" : `${Math.max(reached, 1)}/${images.length}`;
   }
 
   window.addEventListener("scroll", update, { passive: true });
@@ -140,31 +137,26 @@ function initProjectCounter() {
   update();
 }
 
-// Project page: the middle of the nav names the project while the
-// images scroll, and says "Related projects" once the last image has
-// scrolled past it.
-function initProjectTitle() {
-  const title = document.querySelector(".project .nav-title");
-  if (!title) return;
+// Project page, the ending: keeps 5 of the other projects, picked at
+// random on each visit, in random order. Previews that don't fit on the
+// line are hidden by CSS; they also leave the Tab order (inert).
+function initMoreThumbs() {
+  const thumbs = document.querySelector(".project__more-thumbs");
+  if (!thumbs) return;
 
-  const images = document.querySelector(".project__images");
-  const { textContent: name, dataset: { endText } } = title;
+  const links = [...thumbs.children];
+  for (let i = links.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [links[i], links[j]] = [links[j], links[i]];
+  }
+  const kept = links.slice(0, 5);
+  thumbs.replaceChildren(...kept);
 
   function update() {
-    const done = images.getBoundingClientRect().bottom < title.getBoundingClientRect().top;
-    title.textContent = done ? endText : name;
+    for (const link of kept) link.inert = link.offsetTop > kept[0].offsetTop;
   }
 
-  window.addEventListener("scroll", update, { passive: true });
   window.addEventListener("resize", update);
+  for (const link of kept) link.querySelector("img").addEventListener("load", update); // widths change as they load
   update();
-}
-
-// Fisher–Yates: every order is equally likely.
-function shuffle(items) {
-  for (let i = items.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [items[i], items[j]] = [items[j], items[i]];
-  }
-  return items;
 }

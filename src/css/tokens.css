@@ -67,7 +67,6 @@
   --space-paragraph: 16px;  /* between paragraphs */
   --space-stage: 72px;      /* Home image distance from top and bottom (36px clear of nav and counter) */
   --space-project-gap: 16vh;  /* between images on a project page */
-  --space-project-end: 50vh;  /* empty space before the next projects */
 
   --content-column-start: 7; /* Index list and Info text */
   --info-column-span: 4;
@@ -81,7 +80,14 @@
   --nav-color: var(--color-paper);
   --nav-blend: difference;
 
-  --project-thumb-height: 280px; /* next-project previews at the end of a project */
+
+  /* End of a project page: small previews of other projects, all the
+     same height, portrait and landscape alike. The laptop size
+     (1440x900) is the minimum; taller screens get the same share of
+     the screen height, up to a maximum. Narrower screens never make
+     them smaller. */
+  --project-thumb-height: clamp(88px, 9.8svh, 160px);
+  --space-thumb-gap: 16px;         /* between those previews */
 
   --bracket-gap: 1px;    /* between a word and its ( ) */
 
@@ -99,7 +105,6 @@
 @media (max-width: 767px) {
   :root {
     --grid-columns: 1;
-    --project-thumb-height: 200px; /* two previews side by side */
     --space-page-top: 112px;
   }
 }
