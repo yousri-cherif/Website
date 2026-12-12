@@ -370,10 +370,10 @@ body {
 
 /* The last screen, on an otherwise white screen, leads to other
    projects: small previews, all the same height, close together
-   (tokens), on one line centered on the page. No text. The line is one
-   preview tall: previews that don't fit wrap out of it and stay hidden
-   (site.js takes them out of the Tab order), so narrower screens show
-   fewer (5, 4, 3...) without a breakpoint. */
+   (tokens), on one line centered on the page. No text. How many
+   (5, 4, 3) is a token that site.js reads. The line is one preview
+   tall, so if wide landscape previews still don't fit, the last ones
+   wrap out of it and stay hidden. */
 .project__more {
   display: flex;
   justify-content: center;

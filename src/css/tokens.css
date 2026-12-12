@@ -88,6 +88,7 @@
      them smaller. */
   --project-thumb-height: clamp(88px, 9.8svh, 160px);
   --space-thumb-gap: 16px;         /* between those previews */
+  --project-thumb-count: 5;        /* how many: 5, 4 on tablets, 3 on phones */
 
   --bracket-gap: 1px;    /* between a word and its ( ) */
 
@@ -99,6 +100,14 @@
   --hit-area: 44px; /* minimum tap target */
 }
 
+/* ---------- Tablets ----------
+   Only the number of previews at the end of a project page changes. */
+@media (max-width: 1023px) {
+  :root {
+    --project-thumb-count: 4;
+  }
+}
+
 /* ---------- Small screens ----------
    CSS can't use a variable in a media query, so the 767px breakpoint
    is also written in site.css. Change both together. */
@@ -106,5 +115,6 @@
   :root {
     --grid-columns: 1;
     --space-page-top: 112px;
+    --project-thumb-count: 3;
   }
 }

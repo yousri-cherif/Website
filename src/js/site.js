@@ -137,9 +137,10 @@ function initProjectCounter() {
   update();
 }
 
-// Project page, the ending: keeps 5 of the other projects, picked at
-// random on each visit, in random order. Previews that don't fit on the
-// line are hidden by CSS; they also leave the Tab order (inert).
+// Project page, the ending: shuffles the other projects on each visit
+// and shows as many as --project-thumb-count says (5, 4 on tablets, 3 on
+// phones). One that still doesn't fit on the line is hidden by CSS and
+// leaves the Tab order (inert).
 function initMoreThumbs() {
   const thumbs = document.querySelector(".project__more-thumbs");
   if (!thumbs) return;
@@ -149,14 +150,15 @@ function initMoreThumbs() {
     const j = Math.floor(Math.random() * (i + 1));
     [links[i], links[j]] = [links[j], links[i]];
   }
-  const kept = links.slice(0, 5);
-  thumbs.replaceChildren(...kept);
+  thumbs.replaceChildren(...links);
 
   function update() {
-    for (const link of kept) link.inert = link.offsetTop > kept[0].offsetTop;
+    const count = Number(getComputedStyle(thumbs).getPropertyValue("--project-thumb-count"));
+    links.forEach((link, i) => (link.hidden = i >= count));
+    for (const link of links) link.inert = link.offsetTop > links[0].offsetTop;
   }
 
   window.addEventListener("resize", update);
-  for (const link of kept) link.querySelector("img").addEventListener("load", update); // widths change as they load
+  for (const link of links) link.querySelector("img").addEventListener("load", update); // widths change as they load
   update();
 }
