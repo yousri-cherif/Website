@@ -90,10 +90,11 @@
 
 
   /* End of a project page: previews of other projects, picked at
-     random, across the photo width (2 per grid column, on every
-     screen), all cropped to one shape. */
+     random, across the photo width in 4 slots (2 per grid column, on
+     every screen). Portrait previews take one slot, cropped to one
+     shape; landscape ones take two, at the same height. */
   --project-thumb-count: 4;
-  --project-thumb-ratio: 4 / 5;
+  --project-thumb-shape: 1.25; /* height = 1.25 × a slot's width: portrait 4:5 */
 
   --bracket-gap: 1px;    /* between a word and its ( ) */
 
