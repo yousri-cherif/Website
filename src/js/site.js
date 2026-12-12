@@ -142,7 +142,7 @@ function initProjectCounter() {
 }
 
 // Project page, the ending: shuffles the other projects on each visit
-// and fills the --project-thumb-count slots with them. Hovering a preview
+// and keeps as many as --project-thumb-count says. Hovering a preview
 // puts that project's name in the nav title, in ( ) as on Home; moving
 // from one preview to the next only swaps the name, and the page's own
 // name comes back when the mouse leaves the previews.
@@ -155,37 +155,8 @@ function initMoreThumbs() {
     const j = Math.floor(Math.random() * (i + 1));
     [links[i], links[j]] = [links[j], links[i]];
   }
-  // Fill the slots: a portrait preview takes one, a landscape one two.
-  // A landscape one must start a grid column (an even number of slots
-  // before it), so it never straddles the gutter between columns; if it
-  // can't yet, it waits for the next portrait one. The image's width
-  // and height attributes tell its shape.
-  const slots = Number(getComputedStyle(thumbs).getPropertyValue("--project-thumb-count"));
-  const kept = [];
-  let used = 0;
-  let waiting = null;
-  const place = (link, span) => {
-    kept.push(link);
-    used += span;
-  };
-  for (const link of links) {
-    if (used === slots) break;
-    const image = link.querySelector("img");
-    const landscape = Number(image.getAttribute("width")) > Number(image.getAttribute("height"));
-    link.classList.toggle("is-landscape", landscape);
-    if (!landscape) {
-      place(link, 1);
-      if (waiting && used % 2 === 0 && used + 2 <= slots) {
-        place(waiting, 2);
-        waiting = null;
-      }
-    } else if (used % 2 === 0 && used + 2 <= slots) {
-      place(link, 2);
-    } else if (!waiting) {
-      waiting = link;
-    }
-  }
-  thumbs.replaceChildren(...kept);
+  const count = Number(getComputedStyle(thumbs).getPropertyValue("--project-thumb-count"));
+  thumbs.replaceChildren(...links.slice(0, count));
 
   const title = document.querySelector(".nav-title .brackets");
   if (!title) return;

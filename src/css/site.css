@@ -396,15 +396,13 @@ img {
 
 /* The ending: the photo width split into equal sub-columns, one
    gutter apart (2 per grid column, so the middle gap falls on the
-   gutter between the columns). A portrait preview fills one
-   sub-column, cropped to one shape (token); a landscape preview spans
-   two, a whole grid column, at the same height (a double grid, after
-   Vignelli). site.js marks landscape previews. No text. */
+   gutter between the columns). Each preview fills its sub-column's
+   width and keeps its own shape, uncropped; all share the same
+   middle line. No text. */
 .project__more-thumbs {
-  --slot: calc((100cqw - (var(--project-thumb-count) - 1) * var(--space-gutter)) / var(--project-thumb-count));
-  container-type: inline-size;
   display: grid;
   grid-template-columns: repeat(var(--project-thumb-count), minmax(0, 1fr));
+  align-items: center;
   gap: var(--space-gutter);
   width: var(--project-width);
 }
@@ -413,15 +411,9 @@ img {
   display: block;
 }
 
-/* One height for all: a slot's width times the shape (token). */
 .project__more-thumbs img {
   width: 100%;
-  height: calc(var(--slot) * var(--project-thumb-shape));
-  object-fit: cover;
-}
-
-.project__more-thumbs .is-landscape {
-  grid-column: span 2;
+  height: auto;
 }
 
 /* TRIAL ONLY: the grid overlay (press G). Remove before launch. */
