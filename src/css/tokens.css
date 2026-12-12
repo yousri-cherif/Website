@@ -67,6 +67,7 @@
   --space-paragraph: 16px;  /* between paragraphs */
   --space-stage: 72px;      /* Home image distance from top and bottom (36px clear of nav and counter) */
   --space-project-gap: 16vh;  /* between images on a project page */
+  --project-image-min-height: 600px; /* project photos fit the screen height, but never get smaller than this */
 
   --content-column-start: 7; /* Index list and Info text */
   --info-column-span: 4;

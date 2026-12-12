@@ -364,7 +364,7 @@ body {
 
 .project__images img {
   width: 100%;
-  height: calc(100svh - 2 * var(--space-stage));
+  height: max(calc(100svh - 2 * var(--space-stage)), var(--project-image-min-height));
   object-fit: contain;
 }
 

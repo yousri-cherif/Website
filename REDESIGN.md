@@ -17,7 +17,7 @@ The Figma file (Website 2.0) is the visual reference.
 - Mobile: no hover, so tapping a line opens the project.
 
 **Project** (opened from Index, at `/projects/<slug>/`)
-- Images scroll vertically, centered, each fitted in a frame one screen tall (portrait and landscape alike), with about a sixth of a screen between them.
+- Images scroll vertically, centered, each fitted in a frame one screen tall (portrait and landscape alike), but never under 600px tall: on very short windows they stop shrinking and you scroll through each, with about a sixth of a screen between them.
 - After the last image, the ending, alone on an otherwise white screen when scrolled to the very end: no text, only small previews of other projects, picked at random on each visit: 5, 4 on tablets (under 1024px), 3 on phones; on one line centered on the page, 16px apart, all the same height (landscape as tall as portrait), a fixed size per screen width: 104px on phones and tablets, 120px on laptops, 148px from 1920px wide. The screen height never changes it. If wide landscape previews still don't fit on the line, the last ones drop out (also for the Tab key).
 - The nav stays fixed on top.
 - The middle of the nav (centered on the page) shows the project name and type ("Wael, personal"). Not a link. Hidden on phones, like Index and Info.
