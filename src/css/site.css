@@ -347,13 +347,9 @@ body {
 }
 
 /* ---------- Project ----------
-   Images scroll one after another, each fitting the screen. After a
-   large empty space, the next projects sit alone in the center of
-   the last screen. */
+   Images scroll one after another, each fitting the screen. Then
+   other projects sit alone in the center of the last screen. */
 
-/* Each image gets a frame one screen tall (like the Home stage) and is
-   fitted inside it, so portrait and landscape both fit, and the page
-   never jumps while images load. */
 .project__images {
   display: flex;
   flex-direction: column;
@@ -362,10 +358,15 @@ body {
   padding: var(--space-stage) var(--space-margin) 0;
 }
 
+/* Each photo as big as fits the screen width and height (never under
+   the minimum height), and no frame around it: the space between two
+   photos is always just the gap. Its width and height attributes keep
+   its shape while it loads. */
 .project__images img {
-  width: 100%;
-  height: max(calc(100svh - 2 * var(--space-stage)), var(--project-image-min-height));
-  object-fit: contain;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: max(calc(100svh - 2 * var(--space-stage)), var(--project-image-min-height));
 }
 
 /* The last screen, on an otherwise white screen, leads to other
