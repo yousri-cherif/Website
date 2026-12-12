@@ -20,8 +20,8 @@ The Figma file (Website 2.0) is the visual reference.
 - Images scroll vertically, centered, sized by the page width only (like Intini, Sasha Satchi, Yu Mei): 2 grid columns wide, centered (columns 3–4 of 6 on desktop, 2–3 of 4 on tablets, both columns on phones), 126px (7 lines) apart. The screen height changes nothing: portrait photos are taller than landscape ones, and on short screens you scroll through a photo.
 - After the last image, the ending, alone on an otherwise white screen when scrolled to the very end: no text, only previews of 4 other projects, picked at random on each visit, exactly as wide as the photos above: that width split into 4 equal sub-columns, 18px apart (2 per grid column, so the middle gap falls on the gutter between the columns), each preview cropped to 4:5. The same on every screen: about 99 × 124px on a 1440px laptop, 71 × 89px on a phone.
 - The nav stays fixed on top.
-- The middle of the nav (centered on the page) shows the project name and type ("Wael, personal"). Not a link. Hidden on phones, like Index and Info.
-- With a mouse, the pointer is the image counter, the same one as on Home (3/13): it shows the image at the middle of the screen and updates while scrolling, up or down. Over links and the nav the normal pointer shows, and so it does on the ending. Over a preview in the ending, the pointer shows that project's name and type ("Ameni, personal"), since the previews have no text.
+- The middle of the nav (centered on the page) shows the project name and type ("Wael, personal"). Not a link. Hidden on phones, like Index and Info. Hovering a preview in the ending puts that project there instead, in ( ) as on Home ("(Ameni, personal)"); the page's own name comes back when the mouse leaves the previews.
+- With a mouse, the pointer is the image counter, the same one as on Home (3/13): it shows the image at the middle of the screen and updates while scrolling, up or down. Over links and the nav the normal pointer shows, and so it does on the ending.
 
 **Info**
 - No photo.

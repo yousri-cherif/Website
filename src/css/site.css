@@ -205,7 +205,9 @@ body {
 }
 
 .brackets[aria-current="page"]::before,
-.brackets[aria-current="page"]::after {
+.brackets[aria-current="page"]::after,
+.brackets.is-selected::before,
+.brackets.is-selected::after {
   visibility: visible;
 }
 
@@ -274,12 +276,6 @@ body {
   .has-counter-cursor .menu,
   .has-counter-cursor .project__more {
     cursor: default;
-  }
-
-  /* Over a link with data-cursor, the counter pointer shows its text
-     (see site.js), so the normal pointer hides. */
-  .has-counter-cursor [data-cursor] {
-    cursor: none;
   }
 
   .home .counter {

@@ -68,9 +68,7 @@ function initHome() {
 
 // The counter that replaces the mouse pointer (Home, project pages).
 // It follows the mouse and steps aside over anything clickable, where
-// the normal pointer shows. A link with data-cursor is the exception:
-// over it the pointer shows that text instead (the project previews at
-// the end of a project page). CSS shows it only with a mouse
+// the normal pointer shows. CSS shows it only with a mouse
 // (.has-counter-cursor in site.css). The caller sets its text with set().
 function createCounterCursor() {
   const cursor = document.createElement("div");
@@ -78,31 +76,19 @@ function createCounterCursor() {
   cursor.setAttribute("aria-hidden", "true");
   document.body.append(cursor);
 
-  let text = "";
-  let target = null;
-
-  function render() {
-    const label = target?.closest("[data-cursor]");
-    cursor.textContent = label ? label.dataset.cursor : text;
-    cursor.classList.toggle("is-visible", Boolean(target) && (Boolean(label) || !isOverControl(target)));
-  }
-
   document.addEventListener("mousemove", (e) => {
     cursor.style.left = `${e.clientX}px`;
     cursor.style.top = `${e.clientY}px`;
-    target = e.target;
-    render();
+    cursor.classList.toggle("is-visible", !isOverControl(e.target));
   });
 
   document.documentElement.addEventListener("mouseleave", () => {
-    target = null;
-    render();
+    cursor.classList.remove("is-visible");
   });
 
   return {
-    set(value) {
-      text = value;
-      render();
+    set(text) {
+      cursor.textContent = text;
     },
   };
 }
@@ -156,7 +142,10 @@ function initProjectCounter() {
 }
 
 // Project page, the ending: shuffles the other projects on each visit
-// and keeps as many as --project-thumb-count says.
+// and keeps as many as --project-thumb-count says. Hovering a preview
+// puts that project's name in the nav title, in ( ) as on Home; moving
+// from one preview to the next only swaps the name, and the page's own
+// name comes back when the mouse leaves the previews.
 function initMoreThumbs() {
   const thumbs = document.querySelector(".project__more-thumbs");
   if (!thumbs) return;
@@ -168,6 +157,22 @@ function initMoreThumbs() {
   }
   const count = Number(getComputedStyle(thumbs).getPropertyValue("--project-thumb-count"));
   thumbs.replaceChildren(...links.slice(0, count));
+
+  const title = document.querySelector(".nav-title .brackets");
+  if (!title) return;
+  const own = title.textContent;
+
+  for (const link of thumbs.children) {
+    link.addEventListener("mouseenter", () => {
+      title.textContent = link.dataset.title;
+      title.classList.add("is-selected");
+    });
+  }
+
+  thumbs.addEventListener("mouseleave", () => {
+    title.textContent = own;
+    title.classList.remove("is-selected");
+  });
 }
 
 // TRIAL ONLY: press G to show or hide the grid columns over the page.
