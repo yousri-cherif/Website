@@ -43,7 +43,8 @@ function initHome() {
     current = (index + images.length) % images.length;
     const image = images[current];
     image.hidden = false;
-    counter.textContent = cursor.textContent = `${current + 1}/${images.length}`;
+    counter.textContent = `${current + 1}/${images.length}`;
+    cursor.set(counter.textContent);
 
     const { project, url } = image.dataset;
     projectLink.hidden = !project;
@@ -67,30 +68,49 @@ function initHome() {
 
 // The counter that replaces the mouse pointer (Home, project pages).
 // It follows the mouse and steps aside over anything clickable, where
-// the normal pointer shows. CSS shows it only with a mouse
-// (.has-counter-cursor in site.css). The caller sets its text.
+// the normal pointer shows. A link with data-cursor is the exception:
+// over it the pointer shows that text instead (the project previews at
+// the end of a project page). CSS shows it only with a mouse
+// (.has-counter-cursor in site.css). The caller sets its text with set().
 function createCounterCursor() {
   const cursor = document.createElement("div");
   cursor.className = "cursor";
   cursor.setAttribute("aria-hidden", "true");
   document.body.append(cursor);
 
+  let text = "";
+  let target = null;
+
+  function render() {
+    const label = target?.closest("[data-cursor]");
+    cursor.textContent = label ? label.dataset.cursor : text;
+    cursor.classList.toggle("is-visible", Boolean(target) && (Boolean(label) || !isOverControl(target)));
+  }
+
   document.addEventListener("mousemove", (e) => {
     cursor.style.left = `${e.clientX}px`;
     cursor.style.top = `${e.clientY}px`;
-    cursor.classList.toggle("is-visible", !isOverControl(e.target));
+    target = e.target;
+    render();
   });
 
   document.documentElement.addEventListener("mouseleave", () => {
-    cursor.classList.remove("is-visible");
+    target = null;
+    render();
   });
 
-  return cursor;
+  return {
+    set(value) {
+      text = value;
+      render();
+    },
+  };
 }
 
-// Links, buttons and the nav keep the normal pointer.
+// Links, buttons, the nav and the end of a project page keep the
+// normal pointer.
 function isOverControl(target) {
-  return target.closest("a, button, .nav, .menu");
+  return target.closest("a, button, .nav, .menu, .project__more");
 }
 
 // Index: hovering a line of the list
@@ -117,9 +137,7 @@ function initHoverPreview(listSelector, previewSelector) {
 }
 
 // Project page: the counter pointer (3/13) shows the image at the middle
-// of the screen. Between two images it keeps the one just passed. Once
-// the last image has left the middle, the ending is there and the
-// pointer says "Similar projects".
+// of the screen. Between two images it keeps the one just passed.
 function initProjectCounter() {
   const images = [...document.querySelectorAll(".project__images img")];
   if (!images.length) return;
@@ -129,8 +147,7 @@ function initProjectCounter() {
   function update() {
     const middle = window.innerHeight / 2;
     const reached = images.filter((image) => image.getBoundingClientRect().top <= middle).length;
-    const pastImages = images.at(-1).getBoundingClientRect().bottom <= middle;
-    cursor.textContent = pastImages ? "Similar projects" : `${Math.max(reached, 1)}/${images.length}`;
+    cursor.set(`${Math.max(reached, 1)}/${images.length}`);
   }
 
   window.addEventListener("scroll", update, { passive: true });

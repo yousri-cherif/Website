@@ -21,7 +21,7 @@ The Figma file (Website 2.0) is the visual reference.
 - After the last image, the ending, alone on an otherwise white screen when scrolled to the very end: no text, only previews of 4 other projects, picked at random on each visit, exactly as wide as the photos above: that width split into 4 equal sub-columns, 18px apart (2 per grid column, so the middle gap falls on the gutter between the columns), each preview cropped to 4:5. The same on every screen: about 99 × 124px on a 1440px laptop, 71 × 89px on a phone.
 - The nav stays fixed on top.
 - The middle of the nav (centered on the page) shows the project name and type ("Wael, personal"). Not a link. Hidden on phones, like Index and Info.
-- With a mouse, the pointer is the image counter, the same one as on Home (3/13): it shows the image at the middle of the screen and updates while scrolling, up or down. Once the last image has passed the middle of the screen, it says "Similar projects" instead. Over links (nav, other projects) the normal pointer shows.
+- With a mouse, the pointer is the image counter, the same one as on Home (3/13): it shows the image at the middle of the screen and updates while scrolling, up or down. Over links and the nav the normal pointer shows, and so it does on the ending. Over a preview in the ending, the pointer shows that project's name and type ("Ameni, personal"), since the previews have no text.
 
 **Info**
 - No photo.

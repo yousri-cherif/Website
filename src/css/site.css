@@ -271,8 +271,15 @@ body {
   }
 
   .has-counter-cursor .nav,
-  .has-counter-cursor .menu {
+  .has-counter-cursor .menu,
+  .has-counter-cursor .project__more {
     cursor: default;
+  }
+
+  /* Over a link with data-cursor, the counter pointer shows its text
+     (see site.js), so the normal pointer hides. */
+  .has-counter-cursor [data-cursor] {
+    cursor: none;
   }
 
   .home .counter {
