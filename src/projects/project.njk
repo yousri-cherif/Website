@@ -1,0 +1,41 @@
+---
+layout: base.njk
+bodyClass: has-counter-cursor
+pagination:
+  data: projects
+  size: 1
+  alias: project
+permalink: "/projects/{{ project.slug }}/"
+eleventyComputed:
+  title: "{{ project.name }}"
+  description: "{{ project.name }}, {{ project.type }}. Photography by Yousri Cherif."
+---
+{#- One page per project shown on the site (see _data/projects.js).
+    The images scroll one after another; the last screen leads to the
+    other projects. -#}
+    <main class="project">
+      <h1 class="visually-hidden">{{ project.name }}, {{ project.type }}</h1>
+
+      {#- The middle of the nav names the project. The h1 says the same to
+          screen readers, so they skip it. #}
+      <p class="nav-title nav-title--fixed" aria-hidden="true"><span class="brackets brackets--hang">{{ project.name }}, {{ project.type }}</span></p>
+
+      <div class="project__images">
+        {%- for image in project.images %}
+        <img src="{{ image }}" alt="{{ project.name }}, image {{ loop.index }} of {{ project.images | length }}"{% if not loop.first %} loading="lazy"{% endif %} decoding="async" />
+        {%- endfor %}
+      </div>
+
+      {#- The ending: other projects as small previews, no text. Every
+          other project is in the page; site.js keeps 5 of them, picked at
+          random on each visit. #}
+      <section class="project__more">
+        <h2 class="visually-hidden" id="other-projects">Similar projects</h2>
+        <nav class="project__more-thumbs" aria-labelledby="other-projects">
+          {%- for other in projects %}{% if other.slug != project.slug %}
+          <a href="/projects/{{ other.slug }}/" data-title="{{ other.name }}, {{ other.type }}"><img src="{{ other.preview }}" alt="{{ other.name }}" loading="lazy" decoding="async" /></a>
+          {%- endif %}{% endfor %}
+        </nav>
+      </section>
+    </main>
+

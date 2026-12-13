@@ -1,0 +1,124 @@
+/* =========================================================
+   DESIGN TOKENS
+   The only place to change how the site looks. site.css uses
+   these names and holds no raw values. Change a value here
+   and it updates on every page.
+   ========================================================= */
+
+/* Font file. To change the font, edit this URL and --font-family. */
+@import url("https://fonts.googleapis.com/css2?family=Ubuntu+Sans:ital,wght@0,400;0,500;1,400;1,500&display=swap");
+
+:root {
+  /* ---------- Color ----------
+     Pure black on pure white, as on anadominguez.es. */
+  --color-ink: #000;   /* text, icons */
+  --color-paper: #fff; /* background */
+
+  /* Selected text: white on black. The 99% keeps browsers from
+     fading a fully opaque selection color. */
+  --color-selection-text: var(--color-paper);
+  --color-selection-background: color-mix(in srgb, var(--color-ink) 99%, transparent);
+
+  /* ---------- Font ---------- */
+  --font-family: "Ubuntu Sans", system-ui, sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-strong: 500;
+
+  /* ---------- Base sizes ----------
+     Change these to scale all text that uses them. */
+  --size-s: 14px;
+  --leading-s: 18px;
+  --size-xs: 10px;
+  --leading-xs: 12px;
+
+  /* ---------- Text roles ----------
+     Each role points to a base size. To make one role bigger,
+     point it to another size. */
+  --text-body-size: var(--size-s);         /* paragraphs, Index list */
+  --text-body-leading: var(--leading-s);
+  --text-heading-size: var(--size-s);      /* About, Contact */
+  --text-heading-leading: var(--leading-s);
+  --text-nav-size: var(--size-s);          /* top navigation */
+  --text-nav-leading: var(--leading-s);
+  --text-button-size: var(--size-s);       /* Close, mobile menu */
+  --text-button-leading: var(--leading-s);
+  --text-caption-size: var(--size-s);      /* 1/4 on touch screens, © 2026 */
+  --text-caption-leading: var(--leading-s);
+  --text-cursor-size: var(--size-xs);      /* 1/4 that follows the mouse */
+  --text-cursor-leading: var(--leading-xs);
+
+  /* ---------- States ----------
+     weight: var(--font-weight-regular) or var(--font-weight-strong)
+     style:  normal or italic */
+  --name-weight: var(--font-weight-strong);         /* Yousri Cherif */
+  --name-case: uppercase;                           /* YOUSRI CHERIF; none for normal case */
+  --heading-weight: var(--font-weight-strong);      /* About, Contact */
+  --nav-current-weight: var(--font-weight-strong);  /* current page */
+  --nav-current-style: italic;
+  --project-hover-style: italic;                    /* hovered project */
+
+  /* ---------- Layout ----------
+     One unit for everything, as in the Vignelli Canon: the line height
+     of the text. Gutters and side margins are one unit (tight margins
+     give tension), and every vertical space is a whole number of units,
+     so text and images sit on the same horizontal lines.
+     Columns are chosen for the content, not as fine as possible:
+     6 on desktop, 4 on tablets, 2 on phones (breakpoints below). */
+  --space-unit: var(--leading-s); /* 18px */
+  --grid-columns: 6;
+  --space-margin: var(--space-unit);  /* outer page margin */
+  --space-gutter: var(--space-unit);  /* between grid columns */
+  --space-page-top: calc(8 * var(--space-unit));    /* where Index and Info content starts */
+  --space-page-bottom: calc(4 * var(--space-unit));
+  --space-section: calc(3 * var(--space-unit));     /* between About and Contact */
+  --space-paragraph: var(--space-unit);             /* between paragraphs */
+  --space-stage: calc(4 * var(--space-unit));       /* Home and project photos: distance from the top (and bottom on Home) */
+  --space-project-gap: calc(7 * var(--space-unit)); /* between photos on a project page */
+  --project-image-columns: 2; /* width of a project photo, in grid columns, centered */
+
+  --content-column-start: 4; /* Index list and Info text: the right half */
+  --info-column-span: 2;
+  --preview-column-start: 3; /* Index hover preview */
+  --preview-column-span: 1;
+
+  /* ---------- Components ---------- */
+  /* The nav floats over photos on project pages. Paper-colored text
+     with a difference blend reads black on white and inverts over
+     photos, as on anadominguez.es. */
+  --nav-color: var(--color-paper);
+  --nav-blend: difference;
+
+
+  /* End of a project page: previews of other projects, picked at
+     random, across the photo width in 4 slots (2 per grid column, on
+     every screen), each its own shape, centered on one line. */
+  --project-thumb-count: 4;
+
+  --bracket-gap: 1px;    /* between a word and its ( ) */
+
+  /* The counter cursor is paper-colored and inverts what's under it:
+     black on white, light on dark photos. */
+  --cursor-color: var(--color-paper);
+  --cursor-blend: difference;
+
+  --hit-area: 44px; /* minimum tap target */
+}
+
+/* ---------- Tablets (and phones) ---------- */
+@media (max-width: 1023px) {
+  :root {
+    --grid-columns: 4;
+    --content-column-start: 3;
+    --preview-column-start: 2;
+  }
+}
+
+/* ---------- Small screens ----------
+   CSS can't use a variable in a media query, so the 767px breakpoint
+   is also written in site.css. Change both together. */
+@media (max-width: 767px) {
+  :root {
+    --grid-columns: 2;
+    --space-page-top: calc(6 * var(--space-unit));
+  }
+}
