@@ -3,11 +3,12 @@ layout: base.njk
 bodyClass: home has-counter-cursor
 ---
 {#- The name of the project the current image belongs to sits in the
-    middle of the nav and links to it; the script updates it with each
-    image. Empty when the image belongs to no shown project. -#}
+    nav and links to it; the script updates it with each image. An image
+    in no shown project reads "Untitled", not a link. -#}
 {%- set first = home[0].project %}
     <p class="nav-title nav-title--fixed">
       <a class="brackets brackets--hang" href="{% if first %}/projects/{{ first.slug }}/{% endif %}"{% if not first %} hidden{% endif %}>{{ first.name if first }}</a>
+      <span class="nav-title__untitled"{% if first %} hidden{% endif %}>Untitled</span>
     </p>
 
     <main class="stage" aria-label="Selected work. Click the left half for the previous image, the right half for the next.">

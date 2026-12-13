@@ -35,6 +35,7 @@ function initHome() {
   const images = [...stage.querySelectorAll("img")];
   const counter = document.querySelector(".counter");
   const projectLink = document.querySelector(".nav-title a");
+  const untitled = document.querySelector(".nav-title__untitled");
   const cursor = createCounterCursor();
   let current = 0;
 
@@ -48,6 +49,7 @@ function initHome() {
 
     const { project, url } = image.dataset;
     projectLink.hidden = !project;
+    untitled.hidden = Boolean(project);
     projectLink.textContent = project ?? "";
     projectLink.href = url ?? "";
   };
